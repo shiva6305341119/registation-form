@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: rgb(131, 178, 184);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="submit"] {
+      background-color: #5cb85c;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #4cae4c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Register</h2>
+  <form id="registrationForm" onsubmit="return validateForm()">
+    <label for="fullname">First Name:</label>
+    <input type="text" id="fullname" name="fullname" required>
+
+    <label for="fullname">Last Name:</label>
+    <input type="text" id="fullname" name="fullname" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="password">Mobil Number:</label>
+    <input type="password" id="tel" name="tel" required><br> <br>
+
+
+    <input type="submit" value="Register">
+  </form
+</div>
+
+<script>
+  function validateForm() {
+    const name = document.getElementById("fullname").value;
+    const email = document.getElementById("email").value;
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (name.length < 3) {
+      alert("Name must be at least 3 characters long.");
+      return false;
+    }
+
+    if (user.length < 3) {
+      alert("Username must be at least 3 characters.");
+      return false;
+    }
+
+    if (pass.length < 6) {
+      alert("Password must be at least 6 characters.");
+      return false;
+    }
+
+    // Email pattern is automatically validated by input type="email"
+    return true;
+  }
+</script>
+
+</body>
+</html>
